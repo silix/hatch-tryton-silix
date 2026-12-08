@@ -1,0 +1,39 @@
+[build-system]
+requires = ['hatchling >= 1']
+build-backend = 'hatchling.build'
+
+[project]
+name = 'hatch-tryton-silix'
+dynamic = ['version']
+dependencies = [
+    "hatchling",
+    "hatch-tryton",
+    ]
+requires-python = '>=3.9'
+authors = [
+    {name = "Adrián Bernardi", email = "contacto@silix.com.ar"},
+    ]
+maintainers = [
+    {name = "Silix", email = "contacto@silix.com.ar"},
+    ]
+description = "A hatchling plugin for Tryton"
+readme = 'README.rst'
+license = 'MIT'
+license-files = ['LICENSE', 'COPYRIGHT']
+keywords = ["tryton", "hatch"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Plugins",
+    "Framework :: Hatch",
+    "Framework :: Tryton",
+    "Topic :: System :: Archiving :: Packaging",
+    ]
+
+[project.entry-points.hatch]
+tryton-silix = 'hatch_tryton_silix.hooks'
+
+[tool.hatch.version]
+path = 'hatch_tryton_silix/__init__.py'
+
+[tool.hatch.build]
+packages = ['hatch_tryton_silix']
